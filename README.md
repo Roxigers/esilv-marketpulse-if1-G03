@@ -32,6 +32,22 @@ PYTHONPATH=src python -c "from data.yahoo import fetch_all; print(fetch_all())"
 
 Les fichiers de `tests/fixtures/` contiennent des cours fictifs, réservés aux tests hors ligne.
 
+## Dashboard
+
+```bash
+./scripts/run.sh
+```
+
+Sous Windows (PowerShell) :
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m app.dashboard
+```
+
+Puis ouvrir <http://127.0.0.1:8050>. La page affiche la performance des trois séries,
+l’écart de chaque action face au CAC 40 (en points) et les courbes en base 100.
+
 ## État du projet
 
-Acquisition et alignement des trois séries disponibles ; le dashboard n’est pas encore développé.
+Acquisition, alignement, calculs et dashboard disponibles ; le choix de la période reste à développer.
