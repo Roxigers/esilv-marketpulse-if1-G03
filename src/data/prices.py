@@ -14,9 +14,10 @@ def normalize_prices(raw, ticker):
     # On garde le jour de cotation local, sans heure ni fuseau.
     dates = pd.to_datetime(raw.index).tz_localize(None).normalize()
     prices = pd.DataFrame({"date": dates, "close": raw["Close"].to_numpy(dtype=float)})
-    prices = prices.drop_duplicates(subset="date", keep="last")
+    # Pour une date en double, last() garde la dernière clôture non vide et trie les dates.
+    prices = prices.groupby("date", as_index=False)["close"].last()
 
     if prices["close"].isna().all():
         raise ValueError(f"Aucune clôture disponible pour {ticker}")
 
-    return prices.sort_values("date").reset_index(drop=True)
+    return prices
