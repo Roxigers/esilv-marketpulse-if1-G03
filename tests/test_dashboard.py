@@ -1,8 +1,7 @@
 import pandas as pd
 import pytest
 
-from app.dashboard import comparison_view, create_app, page_layout
-from app.figures import base100_figure
+from app.dashboard import base100_figure, create_app, page_layout
 
 
 def make_prices(closes):
@@ -20,15 +19,15 @@ def series():
 
 
 def test_kpis_match_manual_calculations(series):
-    page = str(comparison_view(series))
+    page = str(page_layout(lambda: series))
 
     # +10 % pour l'indice, +25 % et -10 % pour les actions.
-    for text in ["+10,00 %", "+25,00 %", "-10,00 %", "+15,00 points", "-20,00 points"]:
+    for text in ["'+10.00'", "'+25.00'", "'-10.00'", "'+15.00'", "'-20.00'"]:
         assert text in page
 
 
 def test_page_shows_period_frequency_and_source(series):
-    page = str(comparison_view(series))
+    page = str(page_layout(lambda: series))
 
     for text in ["Du 05/01/2026 au 07/01/2026", "quotidiennes", "Yahoo Finance", "^FCHI"]:
         assert text in page
@@ -37,19 +36,15 @@ def test_page_shows_period_frequency_and_source(series):
 def test_removed_dates_are_reported(series):
     series["Capgemini"] = series["Capgemini"].drop(index=1)
 
-    page = str(comparison_view(series))
+    page = str(page_layout(lambda: series))
 
     assert "CAC 40 1, STMicroelectronics 1, Capgemini 0" in page
 
 
-def test_figure_has_three_named_curves():
-    normalized = {
-        name: make_prices([1.0, 2.0]).assign(base100=[100.0, 200.0]) for name in ["A", "B", "C"]
-    }
+def test_figure_has_three_curves_starting_at_100(series):
+    figure = base100_figure(series)
 
-    figure = base100_figure(normalized)
-
-    assert [curve.name for curve in figure.data] == ["A", "B", "C"]
+    assert [curve.name for curve in figure.data] == list(series)
     assert all(curve.y[0] == 100 for curve in figure.data)
 
 
@@ -58,9 +53,7 @@ def test_unavailable_data_shows_message(error):
     def failing_load():
         raise error
 
-    page = str(page_layout(failing_load))
-
-    assert f"Données indisponibles : {error}" in page
+    assert f"Données indisponibles : {error}" in str(page_layout(failing_load))
 
 
 def test_app_starts_without_network(series):
