@@ -34,3 +34,15 @@ def test_zero_initial_price():
 
     with pytest.raises(ValueError):
         normalize_base100(prices)
+
+
+def test_missing_initial_price():
+    prices = pd.DataFrame(
+        {
+            "date": ["2026-01-05", "2026-01-06"],
+            "close": [None, 110.0],
+        }
+    )
+
+    with pytest.raises(ValueError, match="prix initial est manquant"):
+        normalize_base100(prices)
