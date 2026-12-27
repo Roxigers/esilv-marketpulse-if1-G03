@@ -1,5 +1,7 @@
 """Calcul des performances financières et des écarts au benchmark."""
 
+import pandas as pd
+
 
 def calculate_performance(prices):
     """Calcule la performance cumulée sur la période.
@@ -12,6 +14,9 @@ def calculate_performance(prices):
 
     initial_price = prices["close"].iloc[0]
     final_price = prices["close"].iloc[-1]
+
+    if pd.isna(initial_price) or pd.isna(final_price):
+        raise ValueError("Le prix initial ou final est manquant")
 
     if initial_price == 0:
         raise ValueError("Le prix initial ne peut pas être nul")
