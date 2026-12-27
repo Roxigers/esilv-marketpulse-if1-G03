@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from app.dashboard import base100_figure, create_app, page_layout
+from app.dashboard import base100_figure, create_app, dashboard_content, page_layout
 
 
 def make_prices(closes):
@@ -63,3 +63,39 @@ def test_app_starts_without_network(series):
 
     assert response.status_code == 200
     assert "STMicroelectronics" in response.get_data(as_text=True)
+
+
+def test_period_selector_exists(series):
+    page = str(page_layout(lambda: series))
+
+    assert "period-selector" in page
+
+    for period in ["1M", "3M", "6M", "1Y"]:
+        assert period in page
+
+
+def test_dashboard_updates_period(series):
+    dates = pd.to_datetime(["2025-01-01", "2025-12-15", "2026-01-01"])
+
+    for prices in series.values():
+        prices["date"] = dates
+
+    result = str(dashboard_content(series, "1M"))
+
+    assert "15/12/2025" in result
+    assert "01/01/2026" in result
+    assert "+4.76" in result
+
+
+def test_dashboard_insufficient_data(series):
+    short_series = {name: prices.tail(1) for name, prices in series.items()}
+
+    result = str(dashboard_content(short_series, "1M"))
+
+    assert "Données insuffisantes" in result
+
+
+def test_dashboard_callback_registered(series):
+    app = create_app(lambda: series)
+
+    assert "dashboard-content.children" in app.callback_map
