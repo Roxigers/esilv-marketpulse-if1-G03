@@ -6,9 +6,9 @@ Date de validation : [À COMPLÉTER]
 ## 1. Équipe
 | Membre | GitHub | Rôle principal |
 |---|---|---|
-| James HIM | Roxigers | fondations, alignement, interactions |
+| James HIM | Roxigers | cadrage, fondations, alignement |
 | Ruben Salaun | rsln0 | acquisition, dashboard |
-| [À COMPLÉTER] | [À COMPLÉTER] | cadrage, analytics, remise |
+| Leyan VERY | LeyanVery | calculs, interactions, remise |
 
 Référent : [À COMPLÉTER]
 Dépôt : esilv-marketpulse-if1-G03
