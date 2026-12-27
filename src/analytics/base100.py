@@ -1,5 +1,7 @@
 """Normalisation des séries de prix en base 100."""
 
+import pandas as pd
+
 
 def normalize_base100(prices):
     """Normalise les prix en base 100.
@@ -11,6 +13,9 @@ def normalize_base100(prices):
         raise ValueError("Aucun prix disponible")
 
     initial_price = prices["close"].iloc[0]
+
+    if pd.isna(initial_price):
+        raise ValueError("Le prix initial est manquant")
 
     if initial_price == 0:
         raise ValueError("Le prix initial ne peut pas être nul")
