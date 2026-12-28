@@ -1,8 +1,5 @@
 # Cahier des charges - MarketPulse (G03 Gambling)
 
-Statut : validé par l’intervenant.
-Date de validation : [À COMPLÉTER]
-
 ## 1. Équipe
 | Membre | GitHub | Rôle principal |
 |---|---|---|
