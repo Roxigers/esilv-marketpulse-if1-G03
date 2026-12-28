@@ -7,7 +7,7 @@
 | Ruben Salaun | rsln0 | acquisition, dashboard |
 | Leyan VERY | LeyanVery | calculs, interactions, remise |
 
-Référent : [À COMPLÉTER]
+Référent : Steve Patrick Lionel ELANGA NKO O
 Dépôt : esilv-marketpulse-if1-G03
 
 ## 2. Question financière
