@@ -40,3 +40,17 @@ def test_underperformance():
 
 def test_negative_performance_gap():
     assert calculate_performance_gap(-5.0, -10.0) == pytest.approx(5.0)
+
+
+def test_missing_initial_price():
+    prices = pd.DataFrame({"close": [None, 120.0]})
+
+    with pytest.raises(ValueError, match="prix initial ou final est manquant"):
+        calculate_performance(prices)
+
+
+def test_missing_final_price():
+    prices = pd.DataFrame({"close": [100.0, None]})
+
+    with pytest.raises(ValueError, match="prix initial ou final est manquant"):
+        calculate_performance(prices)

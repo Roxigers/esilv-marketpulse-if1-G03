@@ -1,8 +1,5 @@
 # Cahier des charges - MarketPulse (G03 Gambling)
 
-Statut : validé par l’intervenant.
-Date de validation : [À COMPLÉTER]
-
 ## 1. Équipe
 | Membre | GitHub | Rôle principal |
 |---|---|---|
@@ -10,7 +7,7 @@ Date de validation : [À COMPLÉTER]
 | Ruben Salaun | rsln0 | acquisition, dashboard |
 | Leyan VERY | LeyanVery | calculs, interactions, remise |
 
-Référent : [À COMPLÉTER]
+Référent : Steve Patrick Lionel ELANGA NKO O
 Dépôt : esilv-marketpulse-if1-G03
 
 ## 2. Question financière
