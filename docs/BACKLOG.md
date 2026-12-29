@@ -9,4 +9,4 @@
 | T5 Analytics | rendements, base 100, écarts | base démarre à 100, valeurs vérifiées à la main | Leyan | Ruben |
 | T6 Dashboard | 3 courbes + KPI | lancement local, unités et source affichées | Ruben | James |
 | T7 Interactions | période + erreurs | graphique et KPI recalculés, message si données absentes | Leyan | Ruben |
-| T8 Remise | README final, tag | clone propre validé, version taguée | Leyan | James |
+| T8 Remise | README final, tag | clone propre validé, version taguée | Ruben | James |
