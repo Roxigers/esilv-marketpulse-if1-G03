@@ -4,8 +4,8 @@
 | Membre | GitHub | Rôle principal |
 |---|---|---|
 | James HIM | Roxigers | cadrage, fondations, alignement |
-| Ruben Salaun | rsln0 | acquisition, dashboard |
-| Leyan VERY | LeyanVery | calculs, interactions, remise |
+| Ruben Salaun | rsln0 | acquisition, dashboard, remise |
+| Leyan VERY | LeyanVery | calculs, interactions |
 
 Référent : Steve Patrick Lionel ELANGA NKO O
 Dépôt : esilv-marketpulse-if1-G03
