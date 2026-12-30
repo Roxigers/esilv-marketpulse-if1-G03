@@ -36,86 +36,51 @@ def kpi_table(aligned):
     return html.Table(rows, style={"textAlign": "left"})
 
 
-def dashboard_content(aligned, period):
-    """Actualise les indicateurs et le graphique selon la période."""
-    try:
-        filtered = filter_period(aligned, period)
-        table = kpi_table(filtered)
-        figure = base100_figure(filtered)
-    except ValueError as error:
-        return html.P(f"Données indisponibles : {error}")
-
+def dashboard_content(series, period):
+    """Affiche les dates, le tableau et le graphique pour une période."""
+    aligned, removed = align_series(series)
+    filtered = filter_period(aligned, period)
     dates = filtered[BENCHMARK]["date"]
-    period_text = f"Du {dates.iloc[0]:%d/%m/%Y} au {dates.iloc[-1]:%d/%m/%Y}"
-
+    removed_text = ", ".join(f"{name} : {count}" for name, count in removed.items())
     return html.Div(
         [
-            html.P(f"{period_text}, données quotidiennes"),
-            table,
-            dcc.Graph(figure=figure),
+            html.P(f"Du {dates.min():%d/%m/%Y} au {dates.max():%d/%m/%Y}, données quotidiennes"),
+            kpi_table(filtered),
+            dcc.Graph(figure=base100_figure(filtered)),
+            html.P(f"Dates retirées à l'alignement : {removed_text}"),
         ]
     )
 
 
-def page_layout(load_series):
-    """Construit le dashboard avec un sélecteur de période."""
-    title = html.H1("MarketPulse")
+app = Dash(__name__, title="MarketPulse")
+app.layout = html.Div(
+    [
+        html.H1("MarketPulse"),
+        html.Label("Période"),
+        dcc.RadioItems(
+            id="period",
+            options={"1M": "1 mois", "3M": "3 mois", "6M": "6 mois", "1Y": "1 an"},
+            value="1Y",
+            inline=True,
+        ),
+        html.Div(id="content"),
+        html.P(
+            "Source : Yahoo Finance. Les cours des actions sont ajustés des dividendes ; "
+            "le CAC 40 ne les prend pas en compte."
+        ),
+    ],
+    style={"fontFamily": "Arial", "margin": "20px"},
+)
 
+
+@app.callback(Output("content", "children"), Input("period", "value"))
+def update_content(period):
+    """Appelée à l'ouverture de la page et à chaque changement de période."""
     try:
-        aligned, removed = align_series(load_series())
+        return dashboard_content(fetch_all(), period)
     except (ConnectionError, ValueError) as error:
-        return html.Div([title, html.P(f"Données indisponibles : {error}")])
-
-    removed_text = ", ".join(f"{name} {count}" for name, count in removed.items())
-
-    return html.Div(
-        [
-            title,
-            html.Label("Période"),
-            dcc.RadioItems(
-                id="period-selector",
-                options=[
-                    {"label": "1 mois", "value": "1M"},
-                    {"label": "3 mois", "value": "3M"},
-                    {"label": "6 mois", "value": "6M"},
-                    {"label": "1 an", "value": "1Y"},
-                ],
-                value="1Y",
-                inline=True,
-                labelStyle={"marginRight": "20px"},
-            ),
-            html.Div(
-                dashboard_content(aligned, "1Y"),
-                id="dashboard-content",
-            ),
-            html.P(f"Dates retirées à l'alignement : {removed_text}"),
-            html.P(
-                "Source : Yahoo Finance. Les cours des actions sont ajustés des dividendes ; "
-                "le CAC 40 ne les prend pas en compte."
-            ),
-        ],
-        style={"fontFamily": "Arial", "margin": "20px"},
-    )
-
-
-def create_app(load_series=fetch_all):
-    app = Dash(__name__, title="MarketPulse")
-    app.layout = lambda: page_layout(load_series)
-
-    @app.callback(
-        Output("dashboard-content", "children"),
-        Input("period-selector", "value"),
-        prevent_initial_call=True,
-    )
-    def update_dashboard(period):
-        try:
-            aligned, _ = align_series(load_series())
-            return dashboard_content(aligned, period)
-        except (ConnectionError, ValueError) as error:
-            return html.P(f"Données indisponibles : {error}")
-
-    return app
+        return html.P(f"Données indisponibles : {error}")
 
 
 if __name__ == "__main__":
-    create_app().run()
+    app.run()

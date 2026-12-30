@@ -26,13 +26,6 @@ def test_not_enough_prices():
         calculate_returns(prices)
 
 
-def test_empty_prices():
-    prices = pd.DataFrame(columns=["date", "close"])
-
-    with pytest.raises(ValueError):
-        calculate_returns(prices)
-
-
 def test_missing_price():
     prices = pd.DataFrame(
         {

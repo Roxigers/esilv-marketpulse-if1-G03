@@ -11,6 +11,6 @@ def calculate_returns(prices):
         raise ValueError("Au moins deux prix sont nécessaires")
 
     returns = prices.copy()
-    returns["return"] = returns["close"].pct_change(fill_method=None)
+    returns["return"] = returns["close"].pct_change()
 
     return returns
