@@ -22,6 +22,8 @@ def test_one_year(series):
     # Performances : +10 %, +25 % et -10 %. Écarts : +15 et -20 points.
     for value in ["+10.00", "+25.00", "-10.00", "+15.00", "-20.00"]:
         assert value in content
+    # Rendement moyen de STMicroelectronics : (5 % + 19,05 %) / 2.
+    assert "+12.02" in content
 
 
 def test_one_month(series):

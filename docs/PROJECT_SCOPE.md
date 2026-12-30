@@ -37,6 +37,7 @@ Source : Yahoo Finance via `yfinance`. Devise : EUR.
 ## 5. KPI et dashboard
 - Performance sur la période (%), pour les trois séries.
 - Écart de performance de STMicroelectronics et de Capgemini face à l’indice (points).
+- Rendement moyen par jour (%), pour les trois séries.
 - Graphique des trois courbes en base 100.
 - Contrôle interactif : choix de la période (1 mois, 3 mois, 6 mois, 1 an).
 - Message explicite si les données sont absentes ou incomplètes.

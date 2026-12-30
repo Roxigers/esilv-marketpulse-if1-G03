@@ -55,7 +55,8 @@ $env:PYTHONPATH = "src"
 ```
 
 Puis ouvrir <http://127.0.0.1:8050>. La page affiche la performance des trois séries,
-l’écart de chaque action face au CAC 40 (en points) et les courbes en base 100.
+l’écart de chaque action face au CAC 40 (en points), le rendement moyen par jour
+et les courbes en base 100.
 
 Le sélecteur propose 1 mois, 3 mois, 6 mois ou 1 an (par défaut). Le tableau, le graphique
 et les dates sont recalculés, avec une base 100 au premier jour de la période choisie.
@@ -67,5 +68,5 @@ Version finale : acquisition, alignement, calculs, dashboard et choix de la pér
 
 Limites :
 
-- chaque changement de période relance une requête à Yahoo Finance ;
+- les cours sont chargés une seule fois : relancer le dashboard pour les actualiser ;
 - le CAC 40 ne compte pas les dividendes, ce qui avantage légèrement les actions.

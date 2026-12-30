@@ -1,11 +1,14 @@
 """Dashboard Dash comparant deux actions au CAC 40."""
 
+from functools import cache
+
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 
 from analytics.alignment import align_series
 from analytics.base100 import normalize_base100
-from analytics.performance import calculate_performance, calculate_performance_gap
+from analytics.metrics import calculate_returns
+from analytics.performance import calculate_performance
 from analytics.periods import filter_period
 from data.yahoo import INSTRUMENTS, fetch_all
 
@@ -23,15 +26,15 @@ def base100_figure(aligned):
 
 
 def kpi_table(aligned):
-    """Tableau des performances et des écarts face à l'indice."""
+    """Tableau des performances, des écarts face à l'indice et des rendements."""
+    titles = ["Série", "Performance (%)", "Écart (points)", "Rendement moyen par jour (%)"]
+    rows = [html.Tr([html.Th(title) for title in titles])]
     benchmark = calculate_performance(aligned[BENCHMARK])
-    rows = [html.Tr([html.Th("Série"), html.Th("Performance (%)"), html.Th("Écart (points)")])]
     for name, prices in aligned.items():
         performance = calculate_performance(prices)
-        gap = "-"
-        if name != BENCHMARK:
-            gap = f"{calculate_performance_gap(performance, benchmark):+.2f}"
-        cells = [f"{name} ({INSTRUMENTS[name]})", f"{performance:+.2f}", gap]
+        gap = "-" if name == BENCHMARK else f"{performance - benchmark:+.2f}"
+        daily = calculate_returns(prices)["return"].mean() * 100
+        cells = [f"{name} ({INSTRUMENTS[name]})", f"{performance:+.2f}", gap, f"{daily:+.2f}"]
         rows.append(html.Tr([html.Td(cell) for cell in cells]))
     return html.Table(rows, style={"textAlign": "left"})
 
@@ -47,7 +50,7 @@ def dashboard_content(series, period):
             html.P(f"Du {dates.min():%d/%m/%Y} au {dates.max():%d/%m/%Y}, données quotidiennes"),
             kpi_table(filtered),
             dcc.Graph(figure=base100_figure(filtered)),
-            html.P(f"Dates retirées à l'alignement : {removed_text}"),
+            html.P(f"Dates retirées à l'alignement (sur 1 an) : {removed_text}"),
         ]
     )
 
@@ -63,7 +66,7 @@ app.layout = html.Div(
             value="1Y",
             inline=True,
         ),
-        html.Div(id="content"),
+        html.Div("Chargement…", id="content"),
         html.P(
             "Source : Yahoo Finance. Les cours des actions sont ajustés des dividendes ; "
             "le CAC 40 ne les prend pas en compte."
@@ -73,11 +76,17 @@ app.layout = html.Div(
 )
 
 
+@cache
+def load_series():
+    """Télécharge les cours une seule fois, puis les garde en mémoire."""
+    return fetch_all()
+
+
 @app.callback(Output("content", "children"), Input("period", "value"))
 def update_content(period):
     """Appelée à l'ouverture de la page et à chaque changement de période."""
     try:
-        return dashboard_content(fetch_all(), period)
+        return dashboard_content(load_series(), period)
     except (ConnectionError, ValueError) as error:
         return html.P(f"Données indisponibles : {error}")
 
