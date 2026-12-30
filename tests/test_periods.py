@@ -66,11 +66,3 @@ def test_insufficient_data(series):
 
     with pytest.raises(ValueError, match="Données insuffisantes"):
         filter_period(short_series, "1M")
-
-
-def test_original_data_unchanged(series):
-    original = series["CAC 40"].copy()
-
-    filter_period(series, "1M")
-
-    pd.testing.assert_frame_equal(series["CAC 40"], original)

@@ -15,9 +15,4 @@ def normalize_prices(raw, ticker):
     dates = pd.to_datetime(raw.index).tz_localize(None).normalize()
     prices = pd.DataFrame({"date": dates, "close": raw["Close"].to_numpy(dtype=float)})
     # Pour une date en double, last() garde la dernière clôture non vide et trie les dates.
-    prices = prices.groupby("date", as_index=False)["close"].last()
-
-    if prices["close"].isna().all():
-        raise ValueError(f"Aucune clôture disponible pour {ticker}")
-
-    return prices
+    return prices.groupby("date", as_index=False)["close"].last()

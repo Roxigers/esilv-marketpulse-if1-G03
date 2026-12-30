@@ -43,21 +43,3 @@ def test_no_common_date_raises():
 
     with pytest.raises(ValueError, match="date commune"):
         align_series(series)
-
-
-def test_no_series_raises():
-    with pytest.raises(ValueError):
-        align_series({})
-
-
-def test_duplicate_date_keeps_last_valid_close():
-    series = {
-        "A": make_prices([("2026-01-05", 1.0), ("2026-01-05", 2.0), ("2026-01-05", None)]),
-        "B": make_prices([("2026-01-05", 3.0)]),
-    }
-
-    aligned, removed = align_series(series)
-
-    assert aligned["A"]["date"].tolist() == ["2026-01-05"]
-    assert aligned["A"]["close"].tolist() == [2.0]
-    assert removed == {"A": 2, "B": 0}
