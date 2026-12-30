@@ -62,6 +62,22 @@ Le sélecteur propose 1 mois, 3 mois, 6 mois ou 1 an (par défaut). Le tableau, 
 et les dates sont recalculés, avec une base 100 au premier jour de la période choisie.
 Si ce jour tombe un week-end ou un jour férié, le calcul part de la séance suivante.
 
+## Conclusion
+
+Du 30/12/2025 au 29/12/2026 :
+
+| Série | Performance | Écart face au CAC 40 |
+|---|---|---|
+| CAC 40 | +2,8 % | - |
+| STMicroelectronics | +89,2 % | +86,4 points |
+| Capgemini | -5,7 % | -8,5 points |
+
+Sur un an, STMicroelectronics a largement battu l’indice et Capgemini a fait un peu moins bien.
+Les deux actions ont eu des parcours opposés : STMicroelectronics a triplé jusqu’en juin avant de
+reperdre une partie de sa hausse, alors que Capgemini a chuté jusqu’en juillet puis presque tout
+rattrapé. Le résultat dépend donc beaucoup de la période choisie : sur 6 mois, c’est Capgemini
+qui passe devant.
+
 ## État du projet
 
 Version finale : acquisition, alignement, calculs, dashboard et choix de la période.
