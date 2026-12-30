@@ -41,7 +41,7 @@ Source : Yahoo Finance via `yfinance`. Devise : EUR.
 - Contrôle interactif : choix de la période (1 mois, 3 mois, 6 mois, 1 an).
 - Message explicite si les données sont absentes ou incomplètes.
 
-Croquis : titre, sélecteur de période, 3 cartes KPI, graphique, date et source des données.
+Croquis : titre, sélecteur de période, tableau des KPI, graphique, date et source des données.
 
 ## 6. Backlog
 Voir [BACKLOG.md](BACKLOG.md) et les Issues GitHub du dépôt.

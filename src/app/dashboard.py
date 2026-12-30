@@ -89,7 +89,10 @@ def page_layout(load_series):
                 id="dashboard-content",
             ),
             html.P(f"Dates retirées à l'alignement : {removed_text}"),
-            html.P("Source : Yahoo Finance. Actions ajustées des dividendes, pas le CAC 40."),
+            html.P(
+                "Source : Yahoo Finance. Les cours des actions sont ajustés des dividendes ; "
+                "le CAC 40 ne les prend pas en compte."
+            ),
         ],
         style={"fontFamily": "Arial", "margin": "20px"},
     )

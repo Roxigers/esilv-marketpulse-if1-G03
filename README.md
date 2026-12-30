@@ -59,6 +59,7 @@ l’écart de chaque action face au CAC 40 (en points) et les courbes en base 10
 
 Le sélecteur propose 1 mois, 3 mois, 6 mois ou 1 an (par défaut). Le tableau, le graphique
 et les dates sont recalculés, avec une base 100 au premier jour de la période choisie.
+Si ce jour tombe un week-end ou un jour férié, le calcul part de la séance suivante.
 
 ## État du projet
 
